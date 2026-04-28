@@ -1,6 +1,8 @@
 import type { Request, Response, NextFunction } from 'express'
 import { type ZodSchema, ZodError } from 'zod'
 
+//I want to better understand what this function does. How and why is this validating the body.
+//Very important to understand this one. 
 export const validateBody = (schema: ZodSchema) => {
   return (req: Request, res: Response, next: NextFunction) => {
     try {
