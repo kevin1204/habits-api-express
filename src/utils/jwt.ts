@@ -1,4 +1,4 @@
-import {SignJWT} from 'jose'
+import {jwtVerify, SignJWT} from 'jose'
 import {createSecretKey} from 'node:crypto'
 import env from '../../env.ts'
 
@@ -19,4 +19,12 @@ export const generateToken = (payload: JwtPayload) => {
     .sign(secretKey)
 } 
 
-//Please explain me how this file and the authController.ts interacts.
+//Please explain me how this file and the authController.ts interacts. 
+
+//I do not understand this function. What is it doing? I do not understand the all the lines, I do not understnad the function and the parameters it is taking!
+export const verifyToken = async (token: string): Promise<JwtPayload> => {
+        const secretKey = createSecretKey(env.JWT_SECRET, 'utf-8')
+        const { payload } = await jwtVerify(token, secretKey)
+
+        return payload as unknown as JwtPayload
+}

@@ -17,7 +17,7 @@ export const validateBody = (schema: ZodSchema) => {
             field: err.path.join('.'),
             message: err.message,
           })),
-        })
+        })    
       }
       next(e)
     }

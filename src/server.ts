@@ -6,6 +6,7 @@ import cors from 'cors'
 import morgan from 'morgan'
 import helmet from 'helmet'
 import { isTest } from '../env.ts'
+import { APIError, errorHandler } from './middleware/errorHandler.ts'
 
 const app = express()
 app.use(helmet())
@@ -18,6 +19,11 @@ app.use(
   })
 )
 
+//1. What are those underscore mean in the paramers of the app.get()? why is the professor doing this?
+// app.use((_, __, next) => {
+//   next(new APIError('validation error', 'ValidationError', 400))
+// })
+
 app.get('/health', (req, res) => {
   res.send('<button>another</button>')
 })
@@ -25,6 +31,9 @@ app.get('/health', (req, res) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/users', userRoutes)
 app.use('/api/habits', habitRoutes)
+
+//2. What is this? What does it do?
+app.use(errorHandler)
 
 export { app }
 

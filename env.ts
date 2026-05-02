@@ -8,7 +8,7 @@ const isDevelopment = process.env.APP_STAGE === 'dev'
 const isTesting = process.env.APP_STAGE === 'test'
 
 if (isDevelopment) {
-  loadEnv()
+  loadEnv() //1/ What is loadEnv here?
 } else if (isTesting) {
   loadEnv('test')
 }
@@ -20,7 +20,7 @@ const envSchema = z.object({
 
   APP_STAGE: z.enum(['dev', 'test', 'production']).default('dev'),
 
-  PORT: z.coerce.number().positive().default(3001),
+  PORT: z.coerce.number().positive().default(3000),
   DATABASE_URL: z.string().startsWith('postgresql://'),
   JWT_SECRET: z.string().min(32, 'Must be 32 chars long'),
   JWT_EXPIRES_IN: z.string().default('7d'),
